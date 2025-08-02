@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сортировка отходов</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      color: #2a7ae2;
+    }
+    ul, ol {
+      margin-top: 0;
+      padding-left: 20px;
+    }
+    .note {
+      background: #ffe9e9;
+      padding: 10px;
+      border-left: 4px solid #e53935;
+      margin-bottom: 20px;
+    }
+    a {
+      color: #2a7ae2;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 10px;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      th {
+        display: none;
+      }
+      td {
+        position: relative;
+        padding-left: 50%;
+        border: none;
+        border-bottom: 1px solid #eee;
+      }
+      td::before {
+        position: absolute;
+        top: 6px;
+        left: 10px;
+        width: 45%;
+        white-space: nowrap;
+        font-weight: bold;
+        content: attr(data-label);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Что выбрасывать в <span style="color: orange">оранжевый</span> контейнер?</h1>
+    <p>В оранжевый бак выбрасывается только <strong>чистая и пустая упаковка</strong> от следующих видов продукции:</p>
+    <ul>
+      <li><strong>Пластик:</strong> бутылки из-под кетчупа, шампуня, чистящих средств; стаканчики от йогурта; пакеты, пластиковые коробки и др.</li>
+      <li><strong>Упаковка от готовой еды:</strong> контейнеры, лотки, коробки и т. д.</li>
+      <li><strong>Металл:</strong> консервные банки, пустые аэрозольные баллончики, банки от напитков.</li>
+      <li><strong>Картон для напитков:</strong> упаковки от молока, сока и др.</li>
+    </ul>
+
+    <div class="note">
+      ❗ <strong>Важно:</strong> упаковку необходимо вымыть от остатков пищи и жидкости.
+    </div>
+
+    <h2>Что нельзя выбрасывать в оранжевый бак:</h2>
+    <ul>
+      <li>Пищевые отходы, бумагу и картон (используйте другие контейнеры).</li>
+      <li>Одноразовую посуду, если она не использовалась как упаковка.</li>
+      <li>Грязную упаковку (например, лотки с остатками мяса).</li>
+    </ul>
+
+    <h2>Назначение других контейнеров:</h2>
+    <ul>
+      <li><strong>Синие:</strong> бумага, газеты, журналы, тонкий картон, упаковки от яиц.</li>
+      <li><strong>Фиолетовые:</strong> стеклянные бутылки из-под масла, варенья, мёда, духов.</li>
+      <li><strong>Зелёные:</strong> пластиковые бутылки от напитков.</li>
+      <li><strong>Коричневые:</strong> гофрокартон (чистый и сухой, желательно сложенный).</li>
+    </ul>
+
+    <h2>График вывоза по районам:</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>День недели</th>
+          <th>Тип отходов</th>
+          <th>Районы</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="День недели">Воскресенье</td>
+          <td data-label="Тип отходов">Обрезки кустов, деревьев и т. п.</td>
+          <td data-label="Районы">Ар Китрон, Ватика</td>
+        </tr>
+        <tr>
+          <td data-label="День недели">Понедельник</td>
+          <td data-label="Тип отходов">Обрезки кустов, деревьев и т. п.</td>
+          <td data-label="Районы">Эмек, Сан-Сан</td>
+        </tr>
+        <tr>
+          <td data-label="День недели">Вторник</td>
+          <td data-label="Тип отходов">Хлам, рухлядь</td>
+          <td data-label="Районы">Ар Китрон, Ватика</td>
+        </tr>
+        <tr>
+          <td data-label="День недели">Среда</td>
+          <td data-label="Тип отходов">Хлам, рухлядь</td>
+          <td data-label="Районы">Эмек, Сан-Сан</td>
+        </tr>
+        <tr>
+          <td data-label="День недели">Четверг</td>
+          <td data-label="Тип отходов">Мусорные свалки</td>
+          <td data-label="Районы">Сан-Сан</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Рекомендации по вывозу мусора:</h2>
+    <ol>
+      <li>Сортируйте отходы по видам: обрезки, хлам, картон и т. д.</li>
+      <li>Выносите мусор накануне дня вывоза.</li>
+      <li>Не загромождайте проходы и дороги.</li>
+      <li>Не размещайте отходы у столбов, труб и т. п.</li>
+      <li>Не паркуйтесь возле мест вывоза.</li>
+      <li>Вынос возможен только с улицы, не с частной территории.</li>
+      <li>Объём – не более двух мешков за раз. Остальное — позже.</li>
+      <li>Шины не вывозятся — сдайте в шиномонтаж.</li>
+      <li>Строительный мусор — строго через подрядчика.</li>
+      <li>Крупные предметы – по частям или через заказ вывоза.</li>
+      <li>Строго запрещено бросать строймусор в общественные контейнеры.</li>
+      <li>За нарушение — штраф (неправильная сортировка, превышение объёма, неправильный день).</li>
+    </ol>
+
+    <h2>Дополнительная информация:</h2>
+    <p>Ознакомиться с графиком вывоза, районами и инструкциями можно на сайте:</p>
+    <p><a href="https://tzh.org.il/65/" target="_blank">https://tzh.org.il/65/</a></p>
+  </div>
+</body>
+</html>
